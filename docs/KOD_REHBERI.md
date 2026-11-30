@@ -472,3 +472,15 @@ QR okutuldu: "workflow:bolum:abc123"
 
 ### `tema.dart` küçük düzeltme
 - `primaryContainer` / `secondaryContainer` renkleri verildi. Verilmeyince Flutter "Bölüm Ekle" butonunu ve seçili filtre düğmesini kendi ürettiği açık maviyle boyuyordu; artık petrol ve açık hardal.
+
+---
+
+## Market sürümü (`market` dalı)
+
+Bir aile marketinin kullanması için hazırlanan sürüm. Okul sürümü `main` dalında olduğu gibi kalır.
+
+- **Ayrı veritabanı:** Uygulama `workflow-market` adlı ayrı bir Firebase projesine bağlandı (`flutterfire configure`). `lib/firebase_options.dart`, `android/app/google-services.json` ve `.firebaserc` bu projeyi gösterir. Güvenlik kuralları ve indeks `firebase deploy --only firestore` ile bu projeye yüklendi.
+- **iOS kapalı:** Eski iOS ayarı okul projesine bağlanıyordu; yanlışlıkla okul veritabanına yazılmasın diye kaldırıldı. iPhone kullanan olursa web sürümü (Safari → Ana Ekrana Ekle) için ayar da hazır (`web` uygulaması kayıtlı).
+- **15 saat kuralı:** Markette mesai uzun olabildiği için otomatik çıkış süresi 15 saat (`otomatikCikisSuresi` ve `firestore.rules` birlikte). Ekrandaki "… saat geçtiği için" yazıları artık süreyi bu ayardan okur.
+- **İmzalı APK:** `android/app/build.gradle.kts`, `android/key.properties` dosyası varsa release APK'yı o anahtarla imzalar; yoksa debug anahtarıyla. Anahtar dosyası (`.jks`) ve `key.properties` git'e girmez. **Anahtar kaybolursa telefonlara güncelleme kurulamaz; yedeklenmeli.**
+  - Kotlin betiğinde `java.util.Properties` doğrudan yazılamadı (android bloğunun içindeki `java` başka bir şeye işaret ediyor); bu yüzden dosyanın en üstünde `import` ile alındı.

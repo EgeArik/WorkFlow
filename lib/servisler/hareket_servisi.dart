@@ -79,7 +79,7 @@ class HareketServisi {
         }
         final bolum = Bolum.firestoredan(bolumDok);
         final kullanici = Kullanici.firestoredan(kullaniciDok);
-        // "var": aşağıda 9 saat dolduysa null yapılabilir.
+        // "var": aşağıda 15 saat dolduysa null yapılabilir.
         var suAnkiId = kullanici.suAnkiBolumId;
 
         // Her hareket kaydında ortak olan alanlar. Zaman SUNUCUDAN alınır.
@@ -96,7 +96,7 @@ class HareketServisi {
           'zaman': FieldValue.serverTimestamp(),
         };
 
-        // 9 SAAT DOLDUYSA: eski giriş "giriş + 9 saat" zamanlı otomatik çıkışla kapatılır
+        // 15 SAAT DOLDUYSA: eski giriş "giriş + 15 saat" zamanlı otomatik çıkışla kapatılır
         // ve bu okutma YENİ GİRİŞ sayılır. Yoksa ertesi sabah aynı QR okutulunca
         // yanlışlıkla "çıkış" olurdu.
         final giris = kullanici.girisZamani;
@@ -189,15 +189,15 @@ class HareketServisi {
     }
   }
 
-  // ÇIKIŞI UNUTMA: girişin üzerinden 9 saat (otomatikCikisSuresi) geçtiyse sessizce
+  // ÇIKIŞI UNUTMA: girişin üzerinden 15 saat (otomatikCikisSuresi) geçtiyse sessizce
   // otomatik çıkış yapar. Kapatılan bölümün adını döndürür; kapatılacak bir şey yoksa null.
-  // Çıkış zamanı her zaman tam "giriş + 9 saat"tir; kayıt ne zaman yazılırsa yazılsın
+  // Çıkış zamanı her zaman tam "giriş + 15 saat"tir; kayıt ne zaman yazılırsa yazılsın
   // (uygulama ertesi gün açılsa bile) saat doğru olur.
   Future<String?> eskiAcikKaydiKapat(Kullanici kullanici) async {
     final giris = kullanici.girisZamani;
     final suAnkiId = kullanici.suAnkiBolumId;
     if (suAnkiId == null || giris == null || !kullanici.suresiDolduMu) {
-      return null; // içeride değil ya da 9 saat dolmadı
+      return null; // içeride değil ya da 15 saat dolmadı
     }
     final tahminiCikis = giris.add(otomatikCikisSuresi);
 
@@ -211,7 +211,7 @@ class HareketServisi {
       'bolumAdi': bolumAdi,
       'tur': 'otomatik_cikis',
       // Sunucu saati değil, hesapladığımız geçmiş zaman. Güvenlik kuralı buna yalnızca
-      // otomatik çıkışta ve "giriş ile giriş+9 saat arası" olduğunda izin verir.
+      // otomatik çıkışta ve "giriş ile giriş+15 saat arası" olduğunda izin verir.
       'zaman': Timestamp.fromDate(tahminiCikis),
     });
     batch.update(_db.collection('kullanicilar').doc(kullanici.uid), {

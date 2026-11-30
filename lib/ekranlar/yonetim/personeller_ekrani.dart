@@ -191,7 +191,7 @@ class _PersonelSatiri extends StatelessWidget {
                   k.suAnIcerideMi
                       ? (k.suAnkiBolumAdi ?? '')
                       : k.icerideMi
-                      ? 'Otomatik çıkış (9 saat doldu)'
+                      ? 'Otomatik çıkış (${otomatikCikisSuresi.inHours} saat doldu)'
                       : 'Bölümde değil',
                   style: const TextStyle(color: Renkler.griYazi, fontSize: 13),
                 ),

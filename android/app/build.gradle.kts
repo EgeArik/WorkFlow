@@ -1,3 +1,6 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
@@ -29,11 +32,34 @@ android {
         versionName = flutter.versionName
     }
 
+    // İmza anahtarı: android/key.properties dosyası varsa release APK onunla imzalanır.
+    // Bu dosya ve anahtar (.jks) git'e GİRMEZ (android/.gitignore). Anahtar kaybolursa
+    // telefonlara güncelleme kurulamaz; mutlaka yedeklenmeli.
+    val anahtarDosyasi = rootProject.file("key.properties")
+    val anahtar = Properties()
+    if (anahtarDosyasi.exists()) {
+        anahtar.load(FileInputStream(anahtarDosyasi))
+    }
+
+    signingConfigs {
+        create("release") {
+            if (anahtarDosyasi.exists()) {
+                keyAlias = anahtar["keyAlias"] as String
+                keyPassword = anahtar["keyPassword"] as String
+                storeFile = file(anahtar["storeFile"] as String)
+                storePassword = anahtar["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Anahtar dosyası yoksa (ör. başka bilgisayar) debug anahtarıyla imzalanır.
+            signingConfig = if (anahtarDosyasi.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

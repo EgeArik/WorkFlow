@@ -44,7 +44,7 @@ class _AnaIskeletState extends State<AnaIskelet> {
   void initState() {
     super.initState();
     _eskiKaydiKontrolEt(); // uygulama açılınca
-    // Uygulama açık dururken de her dakika bak: 9 saat dolunca hemen kapatılsın.
+    // Uygulama açık dururken de her dakika bak: 15 saat dolunca hemen kapatılsın.
     // Kontrol internete çıkmaz; sadece süre dolduysa tek bir kayıt yazar.
     _zamanlayici = Timer.periodic(
       const Duration(minutes: 1),
@@ -58,7 +58,7 @@ class _AnaIskeletState extends State<AnaIskelet> {
     super.dispose();
   }
 
-  // ÇIKIŞI UNUTMA: girişin üzerinden 9 saat geçtiyse sessizce "giriş + 9 saat" zamanlı
+  // ÇIKIŞI UNUTMA: girişin üzerinden 15 saat geçtiyse sessizce "giriş + 15 saat" zamanlı
   // otomatik çıkış yazılır ve kullanıcıya kısa bir bilgi gösterilir.
   // widget.kullanici her zaman en güncel bilgidir (üstteki akış her değişiklikte yeniler).
   Future<void> _eskiKaydiKontrolEt() async {
@@ -72,7 +72,7 @@ class _AnaIskeletState extends State<AnaIskelet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            '"$kapatilan" girişinizin üzerinden 9 saat geçtiği için '
+            '"$kapatilan" girişinizin üzerinden ${otomatikCikisSuresi.inHours} saat geçtiği için '
             'otomatik çıkış yapıldı.',
           ),
           backgroundColor: Renkler.uyari,

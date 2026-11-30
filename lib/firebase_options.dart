@@ -17,16 +17,15 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
+      // Market sürümü iPhone'da web sürümüyle (Safari) kullanılır; eski ayar okul
+      // projesinin veritabanına bağlanmasın diye iOS kapalı.
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError('Market sürümü iOS için ayarlanmadı.');
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -50,19 +49,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAJEQWDh9x8PY4sl3vM9BNBInfn5OwILCk',
-    appId: '1:405934435488:android:f3fdf50ebb7057c799adc5',
-    messagingSenderId: '405934435488',
-    projectId: 'workflow-125cf',
-    storageBucket: 'workflow-125cf.firebasestorage.app',
+    apiKey: 'AIzaSyADMnlTYbXys-p2OLzDnjVUwKCCkmg0f_E',
+    appId: '1:997170992878:android:a503ee7ce77f200ffe45ff',
+    messagingSenderId: '997170992878',
+    projectId: 'workflow-market',
+    storageBucket: 'workflow-market.firebasestorage.app',
   );
 
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCXCc2QrO3vUQx602erNmGGXHNDs7eno9A',
-    appId: '1:405934435488:ios:9686eee60b5483f899adc5',
-    messagingSenderId: '405934435488',
-    projectId: 'workflow-125cf',
-    storageBucket: 'workflow-125cf.firebasestorage.app',
-    iosBundleId: 'com.workflowapp.workflow',
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyBbUSKlHejb6i0tSScCuBHVcgeBHMRf7dk',
+    appId: '1:997170992878:web:bf4a2c3636e8fb38fe45ff',
+    messagingSenderId: '997170992878',
+    projectId: 'workflow-market',
+    authDomain: 'workflow-market.firebaseapp.com',
+    storageBucket: 'workflow-market.firebasestorage.app',
+    measurementId: 'G-F8BGCYPTJ0',
   );
 }
